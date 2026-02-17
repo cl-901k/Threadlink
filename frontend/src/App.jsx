@@ -1,312 +1,49 @@
 import React from 'react';
+import { BrowserRouter as Router, Routes, Route } from 'react-router-dom';
 import './index.css';
 
-// Import some React Icons (if you have them installed)
-// If not, you can use emojis or install: npm install react-icons
+// Import Pages
+import Home from './pages/Home/Home';
+import Shop from './pages/Shop/Shop';
+import ProductDetail from './pages/ProductDetail/ProductDetail';
+import Cart from './pages/Cart/Cart';
+import Checkout from './pages/Checkout/Checkout';
+import Account from './pages/Account/Account';
+import SellerDashboard from './pages/SellerDashboard/SellerDashboard';
+import Login from './pages/Auth/Login/Login';
+import Register from './pages/Auth/Register/Register';
+import About from './pages/About/About';
+import Contact from './pages/Contact/Contact';
+import NotFound from './pages/NotFound/NotFound';
+
+// Import Layout Components
+import Navbar from './components/layout/Navbar';
+import Footer from './components/layout/Footer';
 
 function App() {
-  const features = [
-    {
-      icon: '👕',
-      title: 'Premium Collection',
-      description: 'Curated selection of high-quality fabrics and designs'
-    },
-    {
-      icon: '🚚',
-      title: 'Free Shipping',
-      description: 'Free delivery on orders over $50'
-    },
-    {
-      icon: '↩️',
-      title: 'Easy Returns',
-      description: '30-day return policy, no questions asked'
-    },
-    {
-      icon: '💳',
-      title: 'Secure Payment',
-      description: '100% secure payment processing'
-    }
-  ];
-
-  const products = [
-    {
-      name: 'Classic White Tee',
-      price: '$29.99',
-      imageColor: 'bg-gray-200',
-      tag: 'Bestseller'
-    },
-    {
-      name: 'Denim Jacket',
-      price: '$89.99',
-      imageColor: 'bg-blue-100',
-      tag: 'New'
-    },
-    {
-      name: 'Casual Hoodie',
-      price: '$49.99',
-      imageColor: 'bg-gray-300',
-      tag: 'Sale'
-    },
-    {
-      name: 'Formal Shirt',
-      price: '$59.99',
-      imageColor: 'bg-white',
-      tag: 'Premium'
-    }
-  ];
-
   return (
-    <div className="min-h-screen bg-gradient-to-b from-gray-50 to-white">
-      {/* Navigation */}
-      <nav className="sticky top-0 z-50 bg-white/90 backdrop-blur-md border-b border-gray-200 shadow-sm">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="flex justify-between items-center h-16">
-            {/* Logo */}
-            <div className="flex items-center space-x-2">
-              <div className="w-10 h-10 bg-gradient-to-br from-purple-600 to-pink-500 rounded-lg flex items-center justify-center">
-                <span className="text-white font-bold text-xl">T</span>
-              </div>
-              <span className="text-2xl font-bold bg-gradient-to-r from-purple-600 to-pink-500 bg-clip-text text-transparent">
-                Threadlink
-              </span>
-            </div>
-
-            {/* Desktop Menu */}
-            <div className="hidden md:flex items-center space-x-8">
-              <a href="#" className="text-gray-700 hover:text-purple-600 font-medium transition-colors">Home</a>
-              <a href="#" className="text-gray-700 hover:text-purple-600 font-medium transition-colors">Shop</a>
-              <a href="#" className="text-gray-700 hover:text-purple-600 font-medium transition-colors">Collections</a>
-              <a href="#" className="text-gray-700 hover:text-purple-600 font-medium transition-colors">About</a>
-              <a href="#" className="text-gray-700 hover:text-purple-600 font-medium transition-colors">Contact</a>
-            </div>
-
-            {/* Icons */}
-            <div className="flex items-center space-x-4">
-              <button className="p-2 text-gray-600 hover:text-purple-600">
-                <span className="sr-only">Search</span>
-                🔍
-              </button>
-              <button className="p-2 text-gray-600 hover:text-purple-600">
-                <span className="sr-only">Cart</span>
-                🛒
-              </button>
-              <button className="hidden md:inline-flex items-center px-4 py-2 bg-gradient-to-r from-purple-600 to-pink-500 text-white font-medium rounded-lg hover:from-purple-700 hover:to-pink-600 transition-all shadow-md hover:shadow-lg">
-                Sign In
-              </button>
-            </div>
-          </div>
-        </div>
-      </nav>
-
-      {/* Hero Section */}
-      <section className="relative overflow-hidden">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-16 pb-24">
-          <div className="text-center animate-fade-in">
-            <h1 className="text-5xl md:text-6xl lg:text-7xl font-bold text-gray-900 mb-6">
-              Wear Your{' '}
-              <span className="bg-gradient-to-r from-purple-600 via-pink-500 to-red-500 bg-clip-text text-transparent">
-                Story
-              </span>
-            </h1>
-            <p className="text-xl text-gray-600 mb-10 max-w-3xl mx-auto">
-              Discover premium apparel that blends comfort, style, and sustainability. 
-              Every thread tells a story of quality and craftsmanship.
-            </p>
-            <div className="flex flex-col sm:flex-row gap-4 justify-center">
-              <button className="group px-8 py-4 bg-gradient-to-r from-purple-600 to-pink-500 text-white font-bold text-lg rounded-xl hover:from-purple-700 hover:to-pink-600 transition-all duration-300 shadow-xl hover:shadow-2xl transform hover:-translate-y-1">
-                <span className="flex items-center justify-center gap-2">
-                  Shop Collection
-                  <span className="group-hover:translate-x-1 transition-transform">→</span>
-                </span>
-              </button>
-              <button className="px-8 py-4 bg-white text-gray-800 border-2 border-gray-300 font-bold text-lg rounded-xl hover:border-purple-400 hover:bg-purple-50 transition-all duration-300 shadow-lg hover:shadow-xl">
-                <span className="flex items-center justify-center gap-2">
-                  Learn More
-                  <span>ℹ️</span>
-                </span>
-              </button>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      {/* Features Grid */}
-      <section className="py-16 bg-gradient-to-b from-white to-gray-50">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="text-center mb-12 animate-slide-up">
-            <h2 className="text-3xl md:text-4xl font-bold text-gray-900 mb-4">
-              Why Choose Threadlink
-            </h2>
-            <p className="text-gray-600 max-w-2xl mx-auto">
-              We're committed to providing the best shopping experience
-            </p>
-          </div>
-          
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8">
-            {features.map((feature, index) => (
-              <div 
-                key={index}
-                className="group bg-white p-6 rounded-2xl border border-gray-200 shadow-sm hover:shadow-xl hover:border-purple-200 transition-all duration-300 animate-fade-in"
-                style={{ animationDelay: `${index * 100}ms` }}
-              >
-                <div className="w-16 h-16 bg-gradient-to-br from-purple-100 to-pink-100 rounded-xl flex items-center justify-center mb-6 group-hover:scale-110 transition-transform duration-300">
-                  <span className="text-2xl">{feature.icon}</span>
-                </div>
-                <h3 className="text-xl font-bold text-gray-900 mb-3">
-                  {feature.title}
-                </h3>
-                <p className="text-gray-600">
-                  {feature.description}
-                </p>
-              </div>
-            ))}
-          </div>
-        </div>
-      </section>
-
-      {/* Product Showcase */}
-      <section className="py-16">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="flex justify-between items-center mb-12">
-            <div>
-              <h2 className="text-3xl md:text-4xl font-bold text-gray-900">
-                Featured Products
-              </h2>
-              <p className="text-gray-600 mt-2">
-                Curated collection of our best sellers
-              </p>
-            </div>
-            <button className="text-purple-600 font-semibold hover:text-purple-700 flex items-center gap-2">
-              View All
-              <span>→</span>
-            </button>
-          </div>
-
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-8">
-            {products.map((product, index) => (
-              <div 
-                key={index}
-                className="group bg-white rounded-2xl overflow-hidden border border-gray-200 shadow-sm hover:shadow-xl transition-all duration-300 animate-slide-up"
-                style={{ animationDelay: `${index * 100}ms` }}
-              >
-                {/* Product Image */}
-                <div className={`h-64 ${product.imageColor} relative overflow-hidden`}>
-                  <div className="absolute top-4 left-4">
-                    <span className="px-3 py-1 bg-white/90 backdrop-blur-sm text-xs font-bold rounded-full">
-                      {product.tag}
-                    </span>
-                  </div>
-                  <div className="absolute inset-0 flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity duration-300">
-                    <button className="px-6 py-3 bg-white text-gray-900 font-semibold rounded-lg shadow-lg hover:shadow-xl transform -translate-y-2 group-hover:translate-y-0 transition-all duration-300">
-                      Quick View
-                    </button>
-                  </div>
-                </div>
-                
-                {/* Product Info */}
-                <div className="p-6">
-                  <h3 className="text-lg font-bold text-gray-900 mb-2">
-                    {product.name}
-                  </h3>
-                  <div className="flex justify-between items-center">
-                    <span className="text-2xl font-bold text-gray-900">
-                      {product.price}
-                    </span>
-                    <button className="w-10 h-10 bg-gradient-to-r from-purple-600 to-pink-500 text-white rounded-full flex items-center justify-center hover:from-purple-700 hover:to-pink-600 transition-all shadow-md hover:shadow-lg">
-                      +
-                    </button>
-                  </div>
-                </div>
-              </div>
-            ))}
-          </div>
-        </div>
-      </section>
-
-      {/* CTA Section */}
-      <section className="py-20 bg-gradient-to-r from-purple-600 via-pink-500 to-red-500">
-        <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
-          <div className="animate-fade-in">
-            <h2 className="text-3xl md:text-4xl font-bold text-white mb-6">
-              Join Our Fashion Community
-            </h2>
-            <p className="text-purple-100 mb-10 max-w-2xl mx-auto">
-              Subscribe to get 15% off your first order and be the first to know about new collections and exclusive offers.
-            </p>
-            
-            <div className="flex flex-col sm:flex-row gap-4 max-w-md mx-auto">
-              <input 
-                type="email" 
-                placeholder="Enter your email"
-                className="flex-1 px-6 py-4 rounded-xl border-0 focus:ring-2 focus:ring-white focus:ring-offset-2 focus:ring-offset-purple-600 text-gray-900"
-              />
-              <button className="px-8 py-4 bg-white text-purple-600 font-bold rounded-xl hover:bg-gray-100 transition-colors shadow-lg hover:shadow-xl">
-                Subscribe
-              </button>
-            </div>
-            
-            <p className="text-purple-200 text-sm mt-6">
-              By subscribing, you agree to our Privacy Policy
-            </p>
-          </div>
-        </div>
-      </section>
-
-      {/* Footer */}
-      <footer className="bg-gray-900 text-gray-400 py-12">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="grid grid-cols-1 md:grid-cols-4 gap-8">
-            <div>
-              <div className="flex items-center space-x-2 mb-6">
-                <div className="w-8 h-8 bg-gradient-to-br from-purple-600 to-pink-500 rounded-lg flex items-center justify-center">
-                  <span className="text-white font-bold">T</span>
-                </div>
-                <span className="text-2xl font-bold text-white">Threadlink</span>
-              </div>
-              <p className="text-gray-400">
-                Premium fashion apparel for the modern individual.
-              </p>
-            </div>
-            
-            <div>
-              <h4 className="text-white font-bold mb-6">Shop</h4>
-              <ul className="space-y-3">
-                <li><a href="#" className="hover:text-white transition-colors">All Products</a></li>
-                <li><a href="#" className="hover:text-white transition-colors">New Arrivals</a></li>
-                <li><a href="#" className="hover:text-white transition-colors">Best Sellers</a></li>
-                <li><a href="#" className="hover:text-white transition-colors">Sale</a></li>
-              </ul>
-            </div>
-            
-            <div>
-              <h4 className="text-white font-bold mb-6">Company</h4>
-              <ul className="space-y-3">
-                <li><a href="#" className="hover:text-white transition-colors">About Us</a></li>
-                <li><a href="#" className="hover:text-white transition-colors">Sustainability</a></li>
-                <li><a href="#" className="hover:text-white transition-colors">Careers</a></li>
-                <li><a href="#" className="hover:text-white transition-colors">Press</a></li>
-              </ul>
-            </div>
-            
-            <div>
-              <h4 className="text-white font-bold mb-6">Support</h4>
-              <ul className="space-y-3">
-                <li><a href="#" className="hover:text-white transition-colors">Contact Us</a></li>
-                <li><a href="#" className="hover:text-white transition-colors">FAQ</a></li>
-                <li><a href="#" className="hover:text-white transition-colors">Shipping</a></li>
-                <li><a href="#" className="hover:text-white transition-colors">Returns</a></li>
-              </ul>
-            </div>
-          </div>
-          
-          <div className="border-t border-gray-800 mt-12 pt-8 text-center">
-            <p className="text-gray-500">
-              © {new Date().getFullYear()} Threadlink Apparel. All rights reserved.
-            </p>
-          </div>
-        </div>
-      </footer>
-    </div>
+    <Router>
+      <div className="min-h-screen flex flex-col">
+        <Navbar />
+        <main className="flex-grow">
+          <Routes>
+            <Route path="/" element={<Home />} />
+            <Route path="/shop" element={<Shop />} />
+            <Route path="/product/:id" element={<ProductDetail />} />
+            <Route path="/cart" element={<Cart />} />
+            <Route path="/checkout" element={<Checkout />} />
+            <Route path="/account" element={<Account />} />
+            <Route path="/seller" element={<SellerDashboard />} />
+            <Route path="/login" element={<Login />} />
+            <Route path="/register" element={<Register />} />
+            <Route path="/about" element={<About />} />
+            <Route path="/contact" element={<Contact />} />
+            <Route path="*" element={<NotFound />} />
+          </Routes>
+        </main>
+        <Footer />
+      </div>
+    </Router>
   );
 }
 
