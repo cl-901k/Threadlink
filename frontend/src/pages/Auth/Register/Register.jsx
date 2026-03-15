@@ -1,8 +1,13 @@
 import React, { useState } from 'react';
-import { Link, useNavigate } from 'react-router-dom';
+import { Link, useNavigate, useSearchParams } from 'react-router-dom';
+import { useAuth } from '../../../context/AuthContext';
+import { toast } from 'react-hot-toast';
 
 const Register = () => {
     const navigate = useNavigate();
+    const [searchParams] = useSearchParams();
+    const isSeller = searchParams.get('type') === 'seller';
+    const { register } = useAuth();
     const [formData, setFormData] = useState({
         firstName: '',
         lastName: '',
@@ -81,12 +86,21 @@ const Register = () => {
 
         setLoading(true);
         
-        // Simulate API call
-        setTimeout(() => {
-            setLoading(false);
-            // Redirect to login on success
-            navigate('/login');
-        }, 1500);
+        const result = await register({
+            firstName: formData.firstName,
+            lastName: formData.lastName,
+            email: formData.email,
+            password: formData.password,
+            role: isSeller ? 'seller' : 'user'
+        });
+        
+        setLoading(false);
+        if (result.success) {
+            toast.success('Account created successfully!');
+            navigate(isSeller ? '/seller' : '/');
+        } else {
+            toast.error(result.message);
+        }
     };
 
     return (

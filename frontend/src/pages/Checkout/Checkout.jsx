@@ -3,9 +3,11 @@ import { Link, useNavigate } from 'react-router-dom';
 import { FaArrowLeft, FaMobile, FaCreditCard, FaLock, FaSpinner, FaCheckCircle } from 'react-icons/fa';
 import { initiateSTKPush, validatePhoneNumber, formatPhoneNumber } from '../../services/darajaApi';
 import toast, { Toaster } from 'react-hot-toast';
+import { useCart } from '../../context/CartContext';
 
 const Checkout = () => {
   const navigate = useNavigate();
+  const { cartItems, cartTotal, clearCart } = useCart();
   const [paymentMethod, setPaymentMethod] = useState('mpesa');
   const [loading, setLoading] = useState(false);
   const [paymentStep, setPaymentStep] = useState('idle'); // idle, initiating, waiting, confirmed, failed
@@ -26,10 +28,22 @@ const Checkout = () => {
     postalCode: ''
   });
 
-  // Mock cart total - replace with actual cart total from context
-  const cartTotal = 12498;
-  const deliveryFee = 300;
+  const deliveryFee = cartTotal > 2500 ? 0 : 300;
   const totalAmount = cartTotal + deliveryFee;
+
+  // Redirect to cart if empty
+  if (cartItems.length === 0) {
+    return (
+      <div className="min-h-screen bg-gray-50 flex flex-col items-center justify-center">
+        <div className="text-6xl mb-4">🛒</div>
+        <h2 className="text-2xl font-bold text-gray-800 mb-2">Your cart is empty</h2>
+        <p className="text-gray-500 mb-6">Add some items before checking out.</p>
+        <Link to="/shop" className="bg-blue-600 text-white px-8 py-3 rounded-lg font-bold hover:bg-blue-700">
+          Go to Shop
+        </Link>
+      </div>
+    );
+  }
 
   const handleInputChange = (e) => {
     const { name, value } = e.target;
@@ -95,6 +109,7 @@ const Checkout = () => {
           });
           
           setTimeout(() => {
+            clearCart();
             navigate('/order-confirmation', { 
               state: { 
                 orderId: accountRef,
@@ -225,6 +240,7 @@ const Checkout = () => {
       toast.success('Payment successful!', { id: 'card' });
       
       setTimeout(() => {
+        clearCart();
         navigate('/order-confirmation', { 
           state: { 
             orderId: 'CARD-' + Date.now().toString().slice(-8),
@@ -546,17 +562,37 @@ const Checkout = () => {
               <h2 className="text-xl font-bold text-gray-900 mb-6">Order Summary</h2>
               
               <div className="space-y-4 mb-6">
-                <div className="flex justify-between text-gray-600">
-                  <span>Subtotal</span>
-                  <span>KSh {cartTotal.toLocaleString()}</span>
+                {/* Cart Items */}
+                <div className="space-y-3 max-h-64 overflow-y-auto">
+                  {cartItems.map(item => (
+                    <div key={item.id} className="flex items-center gap-3">
+                      <img src={item.image} alt={item.name} className="w-12 h-12 object-cover rounded-lg flex-shrink-0" />
+                      <div className="flex-grow min-w-0">
+                        <p className="text-sm font-medium text-gray-900 truncate">{item.name}</p>
+                        <p className="text-xs text-gray-500">Qty: {item.quantity}</p>
+                      </div>
+                      <span className="text-sm font-semibold text-gray-900 flex-shrink-0">
+                        KSh {(item.price * item.quantity).toLocaleString()}
+                      </span>
+                    </div>
+                  ))}
                 </div>
-                <div className="flex justify-between text-gray-600">
-                  <span>Delivery Fee</span>
-                  <span>KSh {deliveryFee.toLocaleString()}</span>
-                </div>
-                <div className="border-t border-gray-200 pt-4 flex justify-between font-bold text-gray-900">
-                  <span>Total</span>
-                  <span className="text-xl">KSh {totalAmount.toLocaleString()}</span>
+
+                <div className="border-t border-gray-100 pt-3 space-y-2">
+                  <div className="flex justify-between text-gray-600">
+                    <span>Subtotal</span>
+                    <span>KSh {cartTotal.toLocaleString()}</span>
+                  </div>
+                  <div className="flex justify-between text-gray-600">
+                    <span>Delivery Fee</span>
+                    <span className={deliveryFee === 0 ? 'text-green-600 font-medium' : ''}>
+                      {deliveryFee === 0 ? 'FREE' : `KSh ${deliveryFee.toLocaleString()}`}
+                    </span>
+                  </div>
+                  <div className="border-t border-gray-200 pt-3 flex justify-between font-bold text-gray-900">
+                    <span>Total</span>
+                    <span className="text-xl text-blue-600">KSh {totalAmount.toLocaleString()}</span>
+                  </div>
                 </div>
               </div>
 

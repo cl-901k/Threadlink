@@ -3,8 +3,10 @@ import { Link } from 'react-router-dom';
 import { FaTruck, FaShieldAlt, FaExchangeAlt, FaCreditCard } from 'react-icons/fa';
 import { GiHanger, GiShirt, GiRunningShoe, GiNecklace } from 'react-icons/gi';
 import ProductGrid from '../../components/products/ProductGrid';
+import { useAuth } from '../../context/AuthContext';
 
 const Home = () => {
+  const { user } = useAuth();
   const categories = [
     { 
       id: 'men', 
@@ -81,7 +83,7 @@ const Home = () => {
                   Start Shopping
                 </Link>
                 <Link
-                  to="/sell"
+                  to={user?.role === 'seller' ? "/seller" : "/register?type=seller"}
                   className="bg-transparent border-2 border-white text-white hover:bg-white/10 px-8 py-4 rounded-lg font-bold text-lg text-center"
                 >
                   Become a Seller

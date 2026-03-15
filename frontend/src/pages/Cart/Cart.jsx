@@ -2,34 +2,11 @@ import React, { useState } from 'react';
 import { Link } from 'react-router-dom';
 import { FaTrash, FaPlus, FaMinus, FaArrowLeft, FaShieldAlt, FaTruck } from 'react-icons/fa';
 import { GiEmptyHourglass } from 'react-icons/gi';
-// Fix: M-Pesa icon - using FaMoneyBill or create a custom one
 import { FaMoneyBillWave } from 'react-icons/fa';
+import { useCart } from '../../context/CartContext';
 
 const Cart = () => {
-  const [cartItems, setCartItems] = useState([
-    {
-      id: 1,
-      name: 'Premium Cotton T-Shirt',
-      size: 'M',
-      color: 'Black',
-      price: 2499,
-      quantity: 2,
-      image: 'https://images.unsplash.com/photo-1521572163474-6864f9cf17ab?w=400',
-      brand: 'ThreadLink Essentials',
-      inStock: true
-    },
-    {
-      id: 2,
-      name: 'Designer Denim Jacket',
-      size: 'L',
-      color: 'Blue',
-      price: 5999,
-      quantity: 1,
-      image: 'https://images.unsplash.com/photo-1551028719-00167b16eac5?w=400',
-      brand: 'Urban Style',
-      inStock: true
-    }
-  ]);
+  const { cartItems, removeFromCart, updateQuantity } = useCart();
 
   const [promoCode, setPromoCode] = useState('');
   const [promoError, setPromoError] = useState('');
@@ -42,33 +19,15 @@ const Cart = () => {
   const discount = promoDiscount > 0 ? (subtotal * promoDiscount) / 100 : 0;
   const total = subtotal + shipping - discount;
 
-  // Update quantity
-  const updateQuantity = (id, newQuantity) => {
-    if (newQuantity < 1) return;
-    setCartItems(items =>
-      items.map(item =>
-        item.id === id ? { ...item, quantity: newQuantity } : item
-      )
-    );
-  };
-
-  // Remove item
-  const removeItem = (id) => {
-    setCartItems(items => items.filter(item => item.id !== id));
-  };
-
   // Apply promo code
   const applyPromoCode = () => {
     setPromoError('');
-    
-    // Mock promo codes
     if (promoCode.toUpperCase() === 'SAVE10') {
       setPromoDiscount(10);
     } else if (promoCode.toUpperCase() === 'SAVE20') {
       setPromoDiscount(20);
     } else if (promoCode.toUpperCase() === 'FREESHIP') {
       setPromoDiscount(0);
-      // Handle free shipping separately
     } else {
       setPromoError('Invalid promo code');
       setPromoDiscount(0);
@@ -188,7 +147,7 @@ const Cart = () => {
                               </button>
                             </div>
                             <button 
-                              onClick={() => removeItem(item.id)}
+                              onClick={() => removeFromCart(item.id)}
                               className="text-red-600 hover:text-red-800 flex items-center gap-2 transition"
                             >
                               <FaTrash /> Remove
